@@ -6,6 +6,8 @@ on:
 
 jobs:
   claude-review:
+    # claude-code-action は人以外が起こした実行を断るため、Dependabot のときはスキップする
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: read
